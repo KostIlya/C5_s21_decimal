@@ -55,4 +55,4 @@ cppcheck:
 	@cppcheck --enable=all --suppress=missingIncludeSystem . -I. --suppress=*:test/*
 
 valgrind: $(TEST_TARGET)
-	valgrind --leak-check=full ./$(TEST_TARGET)
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --error-exitcode=1 ./$(TEST_TARGET)

@@ -5,6 +5,7 @@
 
 int s21_add_simple(s21_decimal value_1, s21_decimal value_2,
                    s21_decimal *result) {
+  *result = (s21_decimal){0};
   int code = kS21DecimalOpResultOk;
   unsigned vume = 0;
   for (int i = 0; i < 3; i++) {
@@ -76,6 +77,7 @@ void s21_bank_round_6(unsigned val[6], unsigned guard) {
 
 int s21_add_complex(s21_decimal value_1, s21_decimal value_2,
                     s21_decimal *result, int *scale) {
+  *result = (s21_decimal){0};
   int code = kS21DecimalOpResultOk;
   int guard = -1;
   int sticky = 0;
@@ -97,14 +99,16 @@ int s21_add_complex(s21_decimal value_1, s21_decimal value_2,
   return code;
 }
 
-int s21_mul_simple(const s21_decimal *a, unsigned k, s21_decimal *o) {
+int s21_mul_simple(const s21_decimal *value, unsigned num,
+                   s21_decimal *result) {
+  *result = (s21_decimal){0};
   unsigned long long c = 0ULL;
   for (int i = 0; i < 3; ++i) {
-    unsigned long long cur = (unsigned)a->bits[i] * (unsigned long long)k + c;
-    o->bits[i] = (unsigned)cur;
+    unsigned long long cur =
+        (unsigned)value->bits[i] * (unsigned long long)num + c;
+    result->bits[i] = (unsigned)cur;
     c = cur >> 32;
   }
-  o->bits[3] = 0;
   return c == 0ULL;
 }
 
@@ -272,6 +276,7 @@ int s21_div_with_remain(s21_decimal res, s21_decimal rem, s21_decimal val,
 }
 
 int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
+  *result = (s21_decimal){0};
   if (s21_is_decimal_valid(value_1) + s21_is_decimal_valid(value_2)) return -1;
   int code = kS21DecimalOpResultOk;
   s21_normalize(&value_1, &value_2);
@@ -303,6 +308,7 @@ int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
 }
 
 int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
+  *result = (s21_decimal){0};
   int code = kS21DecimalOpResultOk;
   s21_normalize(&value_1, &value_2);
   int sign_1 = s21_get_sign(value_1), sign_2 = s21_get_sign(value_2),
